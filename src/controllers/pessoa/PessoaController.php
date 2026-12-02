@@ -10,29 +10,14 @@ class PessoaController extends BaseController
         $this->pessoaModel = $pessoaModel;
     }
 
-    public function listar(): void
+    public function index(): void
     {
-        try {
-            $registros = $this->pessoaModel->listar();
-            $pessoas = $this->criarEntidades($this->entity, $registros);
-        } catch (Exception $erro) {
-            $pessoas = [];
-
-            $this->mensagemErro("Erro ao listar pessoas: " . $erro->getMessage());
-        }
-
         $dados["pagina"] = "pessoa/listar";
         $dados["titulo"] = "Sistema Infoserv - Pessoas";
-        $dados["dados"] = $pessoas;
-
         $this->view("principal", $dados);
-
-        // $this->view("pessoa/listar", [
-        //     "pessoas" => $pessoas,
-        // ]);
     }
 
-    public function listarJS()
+    public function listar()
     {
         try {
             $pessoas = $this->pessoaModel->listar();
@@ -43,7 +28,7 @@ class PessoaController extends BaseController
         }
 
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($pessoas);
+        echo json_encode($pessoas); // ARRAY => json
         exit();
     }
 
@@ -76,26 +61,15 @@ class PessoaController extends BaseController
     public function editar(int|string $id): void
     {
         try {
-            $registros = $this->pessoaModel->listarPorId((int) $id);
-
-            if (empty($registros)) {
-                $this->mensagemErro("Pessoa não encontrada.");
-
-                $this->redirecionar("/pessoas");
-            }
-
-            $pessoa = $this->criarEntidade($this->entity, $registros[0]);
-
-            $this->view("pessoa/form", [
-                "titulo" => "Editar pessoa",
-                "action" => url("/pessoas/{$id}"),
-                "pessoa" => $pessoa,
-            ]);
+            $pessoas = $this->pessoaModel->listarPorId((int) $id);
         } catch (Exception $erro) {
-            $this->mensagemErro("Erro ao buscar pessoa: " . $erro->getMessage());
-
-            $this->redirecionar("/pessoas");
+            $pessoas = [];
+            $this->mensagemErro("Erro ao listar pessoas: " . $erro->getMessage());
         }
+
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($pessoas);
+        exit();
     }
 
     public function atualizar(int|string $id): void
