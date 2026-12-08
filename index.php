@@ -1,5 +1,9 @@
 <?php
 
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
 define("ROOT_PATH", __DIR__); // /var/www/html/infoserv
 define("APP_PATH", ROOT_PATH . "/src"); // /var/www/html/infoserv/src
 
