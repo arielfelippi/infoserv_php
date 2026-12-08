@@ -6,6 +6,8 @@ return [
     ['GET', '/home', [$homeController, 'listar']],
 
     ['GET', '/login', [$loginController, 'listar']],
+    ['POST', '/login', [$loginController, 'autenticar']],
+    ['POST', '/logout', [$loginController, 'sair']],
 
     ['GET', '/funcionarios', [$funcionarioController, 'listar']],
     ['GET', '/funcionarios/novo', [$funcionarioController, 'novo']],

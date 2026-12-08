@@ -28,32 +28,31 @@
         <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="<?= url("/pessoas"); ?>">Pessoas</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="<?= url("/funcionarios"); ?>">Funcionários</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">Usuários</a>
-            </li>
-            <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Relatórios
-            </a>
-            <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Pessoas</a></li>
-                <li><a class="dropdown-item" href="#">Funcionários</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#">Usuários</a></li>
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="<?= url("/pessoas"); ?>">Pessoas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?= url("/funcionarios"); ?>">Funcionários</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Usuários</a>
+                </li>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Relatórios
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Pessoas</a></li>
+                    <li><a class="dropdown-item" href="#">Funcionários</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Usuários</a></li>
+                </ul>
+                </li>
             </ul>
-            </li>
-        </ul>
-        <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-            <button class="btn btn-outline-success" type="submit">Search</button>
-        </form>
+            <form method="post" action="<?= escapar(url("/logout")) ?>">
+                <button type="submit" class="btn btn-outline-secondary">Sair</button>
+            </form>
         </div>
     </div>
     </nav>
