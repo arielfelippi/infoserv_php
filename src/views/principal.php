@@ -15,6 +15,9 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.14.1/themes/smoothness/jquery-ui.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js"></script>
+    <script type="text/javascript">
+        const baseURL = <?= json_encode("http://localhost" . BASE_URL, JSON_UNESCAPED_UNICODE); ?>;
+    </script>
 </head>
 <body>
 

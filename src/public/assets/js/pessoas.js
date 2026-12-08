@@ -1,11 +1,12 @@
 $(document).ready(function () {
-    const urlBase = "http://localhost/infoserv_php/";
-    const urlListarPessoas = urlBase + "pessoas";
-
-
-    $.get(urlListarPessoas).done(function(response) {
-        // montarTabela(response);
-         console.log("Listar Pessoas: " + JSON.stringify(response));
+    // http://localhost/infoserv_php/pessoas/listar
+    const rotaPessoaJSON = "/pessoas/listar";
+    const urlListarPessoas = baseURL + rotaPessoaJSON;
+    
+    // Promise = Promessa (done = then) Assincrona
+    $.get(urlListarPessoas).done(function(resposta) {
+        const tableHtml = renderizarTabela(resposta);
+        $("#tabelaPessoas").html(tableHtml);
     }).fail(function(error) {
         console.log("Deu erro: " + JSON.stringify(error));
     });
@@ -18,17 +19,26 @@ $(document).ready(function () {
 
 
     $("#tabelaPessoas").on("click", ".btnEditar", function() {
-        var id = $(this).val();
+        const id = $(this).val();
 
+        const pessoaEditarUrl = `/pessoas/${id}/editar`;
+        const urleditarPessoa = baseURL + pessoaEditarUrl;
 
         $("#tituloModal").text("Editar Pessoa");
 
-        $.get("http://localhost/infoserv_php/pessoas/js").done(function(dados) { 
-            console.log(dados); 
-        });
-        
-        $("#modalPessoa").modal("show");
+        $.get(urleditarPessoa).done(function(resposta) {
+            const pessoa = resposta[0];
 
+            $("#idPessoa").val(pessoa.id);
+            $("#modalPessoa #nome").val(pessoa.nome);
+            $("#email").val(pessoa.email);
+            $("#telefone").val(pessoa.telefone);
+            $("#idPessoaCsrf").val(pessoa.id);
+
+            $("#modalPessoa").modal("show");
+        }).fail(function(error) {
+            console.log("Deu erro: " + JSON.stringify(error));
+        });
     });
 
 
@@ -39,15 +49,29 @@ $(document).ready(function () {
         $(this).closest("tr").remove();
     });
 
-    function montarTablea() {
-        for (const pessoa of listaPessoas) {
-            // PHP = pessoa->id  JS = pessoa.id
-            
-        }
+    function renderizarTabela(pessoas) {
+        const tabelaHead = `
+            <thead>
+                ${criarCabecalho()}
+            </thead>
+        `;
+
+        const tabelaBody = `
+            <tbody>
+                ${criarCorpoTabela(pessoas)}
+            </tbody>
+        `;
+
+        const tabelaHtml = `
+            ${tabelaHead}
+            ${tabelaBody}
+        `;
+
+        return tabelaHtml;
     }
 
     function criarCabecalho() {
-        const cabecalho = `
+        const cabecalhoHtml = `
             <tr>
                 <th>ID</th>
                 <th>Nome</th>
@@ -56,6 +80,29 @@ $(document).ready(function () {
                 <th>Ações</th>
             </tr>
         `;
+
+        return cabecalhoHtml;
+    }
+
+    function criarCorpoTabela(pessoas) {
+        let corpoHtml = "";
+
+        for (const pessoa of pessoas) {
+            corpoHtml += `
+            <tr>
+                <td>${pessoa.id}</td>
+                <td>${pessoa.nome}</td>
+                <td>${pessoa.email}</td>
+                <td>${pessoa.telefone}</td>
+                <td>
+                    <button value="${pessoa.id}" type="button" class="btn btn-warning btnEditar">Editar</button>
+                    <button value="${pessoa.id}" type="button" class="btn btn-danger btnExcluir">Excluir</button>
+                </td>
+            </tr>
+            `
+        }
+
+        return corpoHtml;
     }
 
 });
