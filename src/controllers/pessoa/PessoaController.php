@@ -60,6 +60,8 @@ class PessoaController extends BaseController
 
     public function editar(int|string $id): void
     {
+        $codigoHttp = 200;
+
         try {
             $pessoas = $this->pessoaModel->listarPorId((int) $id);
         } catch (Exception $erro) {
@@ -67,7 +69,14 @@ class PessoaController extends BaseController
             $this->mensagemErro("Erro ao listar pessoas: " . $erro->getMessage());
         }
 
-        header('Content-Type: application/json; charset=utf-8');
+        if (empty($pessoas)) {
+            $codigoHttp = 404;
+        }
+
+        $headerNavegador = 'Content-Type: application/json; charset=utf-8';
+        $substituirHeaderOriginal = true;
+
+        header($headerNavegador, $substituirHeaderOriginal, $codigoHttp);
         echo json_encode($pessoas);
         exit();
     }

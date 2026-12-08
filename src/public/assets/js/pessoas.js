@@ -17,18 +17,34 @@ $(document).ready(function () {
         $("#tituloModal").text("Cadastrar Pessoa");
     });
 
+    
+    $(".btnSalvar").on("click", function() {
+       const dadosForm = $(".formDadosModal").serializeArray();
+       const dadosFormEmJson = convertFormToJSON(dadosForm);
+
+       const dadosParaBackEnd = {
+            ...dadosFormEmJson,
+            "idPessoa": $("#idPessoa").val(),
+            "idPessoaCsrf": $("#idPessoaCsrf").val(),
+       };
+       
+    });
+
 
     $("#tabelaPessoas").on("click", ".btnEditar", function() {
         const id = $(this).val();
 
         const pessoaEditarUrl = `/pessoas/${id}/editar`;
         const urleditarPessoa = baseURL + pessoaEditarUrl;
-
-        $("#tituloModal").text("Editar Pessoa");
-
+        
         $.get(urleditarPessoa).done(function(resposta) {
-            const pessoa = resposta[0];
+            const pessoa = resposta[0] || [];
 
+            if (pessoa.length <= 0) {
+                 return;
+            }
+
+            $("#tituloModal").text("Editar Pessoa");
             $("#idPessoa").val(pessoa.id);
             $("#modalPessoa #nome").val(pessoa.nome);
             $("#email").val(pessoa.email);
@@ -103,6 +119,21 @@ $(document).ready(function () {
         }
 
         return corpoHtml;
+    }
+
+    function convertFormToJSON(formArray) {
+        const json = {};
+
+        $.each(formArray, function () {
+            // {"name":"nome","value":"Pedro"}
+            // {"nome": "Pedro"}
+            // json["nome"] = "Pedro" || ""
+            json[this.name] = this.value || "";
+            // json{"nome": "Pedro"}
+
+        });
+    
+        return json;
     }
 
 });

@@ -18,7 +18,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body" class="col-auto">
-            <form class="form-control form-control-lg" method="POST">
+            <form class="form-control form-control-lg formDadosModal">
                 <div>
                     <label for="idPessoa">ID</label>
                     <input disabled aria-disabled="true" readonly aria-readonly="true" class="form-control" type="text" id="idPessoa" name="idPessoa" value="">
@@ -42,7 +42,7 @@
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-            <button type="button" class="btn btn-primary">Salvar</button>
+            <button type="button" class="btn btn-primary btnSalvar">Salvar</button>
         </div>
         </div>
     </div>
