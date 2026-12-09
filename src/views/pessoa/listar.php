@@ -42,7 +42,7 @@
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-            <button type="button" class="btn btn-primary btnSalvar">Salvar</button>
+            <button type="button" class="btn btn-primary btnSalvar" value="">Salvar</button>
         </div>
         </div>
     </div>
