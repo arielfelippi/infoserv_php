@@ -20,12 +20,12 @@ class Router
             $padrao = $this->converterRotaParaRegex($caminhoRota);
 
             if ($metodo === $metodoRota && preg_match($padrao, $uri, $parametros)) {
-                // $rotaPublica = in_array($caminhoRota, ["/", "/login"], true);
+                $rotaPublica = in_array($caminhoRota, ["/", "/login"], true);
 
-                // if (!$rotaPublica && !isset($_SESSION["usuario_id"])) {
-                //     header("Location: " . url("/login"));
-                //     exit;
-                // }
+                if (!$rotaPublica && !isset($_SESSION["usuario_id"])) {
+                    header("Location: " . url("/login"));
+                    exit;
+                }
 
                 array_shift($parametros);
 

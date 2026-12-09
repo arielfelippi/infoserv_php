@@ -31,8 +31,9 @@ class LoginController extends BaseController
         );
 
         $usuario = $usuarios[0] ?? null;
+        $loginInvalido = empty($usuario) || $senha !== $usuario->senha;
 
-        if ($usuario === null || !password_verify($senha, $usuario->senha)) {
+        if ($loginInvalido) {
             $this->mensagemErro("Usuário ou senha inválidos.");
             $this->redirecionar("/login");
             return;
